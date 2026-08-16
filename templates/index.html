@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-[#218380] via-[#2a9d8f] to-[#264653] text-gray-800">
+
+    <nav class="bg-black/20 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-5xl mx-auto px-4 py-4
+                    flex items-center justify-between">
+            <a href="/"
+               class="text-white font-bold text-lg">
+                🔗 URL Shortener
+            </a>
+            <div class="flex items-center gap-4">
+                <span class="text-white/90 text-sm hidden sm:block">
+                    👋 {{ session["username"] }}
+                </span>
+                <a
+                    href="/logout"
+                    class="bg-white/10
+                           hover:bg-white/20
+                           text-white
+                           px-4 py-2
+                           rounded-lg
+                           text-sm
+                           font-semibold
+                           transition">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-5xl mx-auto px-4 py-10">
+
+        <div class="text-center mb-10">
+            <h1
+                class="text-4xl md:text-5xl
+                       font-extrabold
+                       text-white
+                       tracking-tight">
+                PYTHON URL SHORTENER
+            </h1>
+            <p
+                class="mt-3
+                       text-white/80
+                       text-sm md:text-base">
+                Turn long URLs into simple, shareable links.
+            </p>
+        </div>
+        <div
+            class="bg-white/95
+                   backdrop-blur
+                   rounded-2xl
+                   shadow-2xl
+                   p-6 md:p-8
+                   mb-8">
+            <div class="mb-6">
+                <h2
+                    class="text-2xl
+                           font-bold
+                           text-gray-800">
+                    Shorten your URL
+                </h2>
+                <p class="text-gray-500 mt-1">
+                    Paste your long URL below and create a short link.
+                </p>
+            </div>
+
+            <form
+                method="post"
+                class="space-y-4">
+                <label class="block">
+                    <span
+                        class="text-sm
+                               font-semibold
+                               text-gray-700">
+                        Long URL
+                    </span>
+                    <input
+                        type="url"
+                        name="url"
+                        placeholder="https://example.com/verylongurl"
+                        required
+                        class="mt-2
+                               block
+                               w-full
+                               border
+                               border-gray-300
+                               rounded-xl
+                               px-4 py-3
+                               outline-none
+                               transition
+                               focus:ring-2
+                               focus:ring-[#218380]
+                               focus:border-[#218380]
+                               placeholder:text-gray-400">
+                </label>
+                <button
+                    type="submit"
+                    class="w-full md:w-auto
+                           bg-[#218380]
+                           hover:bg-[#176965]
+                           text-white
+                           font-semibold
+                           px-7 py-3
+                           rounded-xl
+                           shadow-md
+                           hover:shadow-lg
+                           transition-all
+                           duration-200
+                           hover:-translate-y-0.5">
+                    ✨ Shorten URL
+                </button>
+            </form>
+        </div>
+        <div
+            class="bg-white/95
+                   backdrop-blur
+                   rounded-2xl
+                   shadow-2xl
+                   overflow-hidden">
+            <div
+                class="px-6 md:px-8
+                       py-6
+                       border-b
+                       border-gray-200">
+                <div
+                    class="flex
+                           flex-col
+                           md:flex-row
+                           md:items-center
+                           md:justify-between
+                           gap-2">
+                    <div>
+                        <h2
+                            class="text-2xl
+                                   font-bold
+                                   text-gray-800">
+                            Your Short URLs
+                        </h2>
+                        <p
+                            class="text-gray-500
+                                   text-sm
+                                   mt-1">
+                            Manage and track your shortened links.
+                        </p>
+                    </div>
+                    {% if all_urls %}
+                    <span
+                        class="inline-flex
+                               w-fit
+                               items-center
+                               px-3 py-1
+                               rounded-full
+                               bg-[#218380]/10
+                               text-[#218380]
+                               text-sm
+                               font-semibold">
+                        {{ all_urls|length }}
+                        URL{% if all_urls|length != 1 %}s{% endif %}
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+            {% if all_urls %}
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr
+                            class="bg-gray-50
+                                   border-b
+                                   border-gray-200">
+                            <th
+                                class="px-6 py-4
+                                       text-left
+                                       font-semibold
+                                       text-gray-600">
+                                Short URL
+                            </th>
+                            <th
+                                class="px-6 py-4
+                                       text-left
+                                       font-semibold
+                                       text-gray-600">
+                                Original URL
+                            </th>
+                            <th
+                                class="px-6 py-4
+                                       text-center
+                                       font-semibold
+                                       text-gray-600">
+                                Visits
+                            </th>
+                            <th
+                                class="px-6 py-4
+                                       text-center
+                                       font-semibold
+                                       text-gray-600">
+                                Action
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody
+                        class="divide-y
+                               divide-gray-100">
+                        {% for url in all_urls %}
+                        <tr
+                            class="hover:bg-gray-50
+                                   transition">
+                            <td class="px-6 py-5">
+                                <a
+                                    href="/{{ url[1] }}"
+                                    target="_blank"
+                                    class="inline-flex
+                                           items-center
+                                           gap-2
+                                           text-[#218380]
+                                           font-semibold
+                                           hover:text-[#176965]
+                                           hover:underline">
+                                    {{request.host_url }}{{ url[1] }}
+                                </a>
+                            </td>
+                            <td
+                                class="px-6 py-5
+                                       max-w-xs">
+                                <div
+                                    class="truncate text-gray-600" title="{{ url[0] }}">
+                                    {{ url[0] }}
+                                </div>
+                            </td>
+                            <td
+                                class="px-6 py-5
+                                       text-center">
+                                <span
+                                    class="inline-flex
+                                           items-center
+                                           justify-center
+                                           min-w-[40px]
+                                           px-3 py-1
+                                           rounded-full
+                                           bg-blue-50
+                                           text-blue-600
+                                           font-semibold">
+                                    {{ url[2] }}
+                                </span>
+                            </td>
+                            <td
+                                class="px-6 py-5
+                                       text-center">
+                                <form
+                                    action="/delete/{{ url[1] }}"
+                                    method="post"
+                                    onsubmit="return confirm('Delete this URL?')">
+                                    <button
+                                        type="submit"
+                                        class="inline-flex
+                                               items-center
+                                               gap-1
+                                               text-red-500
+                                               font-medium
+                                               hover:text-red-700
+                                               hover:bg-red-50
+                                               px-3 py-2
+                                               rounded-lg
+                                               transition">
+                                        🗑️ Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div
+                class="px-6 py-16
+                       text-center">
+                <div class="text-5xl mb-4">
+                    🔗
+                </div>
+                <h3
+                    class="text-xl
+                           font-bold
+                           text-gray-700">
+                    No shortened URLs yet
+                </h3>
+                <p
+                    class="text-gray-500
+                           mt-2">
+                    Add your first long URL above to get started.
+                </p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

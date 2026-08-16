@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+    <title>Login - URL Shortener</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body
+    class="min-h-screen
+           bg-gradient-to-br
+           from-[#218380]
+           via-[#2a9d8f]
+           to-[#264653]
+           flex items-center
+           justify-center
+           px-4">
+
+<div class="w-full max-w-md">
+    <div class="text-center mb-8">
+        <h1
+            class="text-4xl
+                   font-extrabold
+                   text-white">
+            Welcome Back
+        </h1>
+        <p class="text-white/80 mt-2">
+            Login to manage your
+            shortened URLs.
+        </p>
+    </div>
+
+    <div
+        class="bg-white/95
+               backdrop-blur
+               rounded-2xl
+               shadow-2xl
+               p-6 md:p-8">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div
+                        class="mb-4
+                        px-4 py-3
+                        rounded-xl
+                        {% if category == 'success' %}
+                            bg-green-100 text-green-700
+                        {% else %}
+                            bg-red-100 text-red-700
+                        {% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <form
+            method="POST"
+            class="space-y-5">
+            <div>
+                <label
+                    class="block
+                           text-sm
+                           font-semibold
+                           text-gray-700">
+                    Email
+                </label>
+                <input
+                    type="email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                    class="mt-2
+                           block
+                           w-full
+                           border
+                           border-gray-300
+                           rounded-xl
+                           px-4 py-3
+                           outline-none
+                           transition
+                           focus:ring-2
+                           focus:ring-[#218380]
+                           focus:border-[#218380]">
+            </div>
+            <div>
+                <label
+                    class="block
+                           text-sm
+                           font-semibold
+                           text-gray-700">
+                    Password
+                </label>
+                <input
+                    type="password"
+                    name="password"
+                    required
+                    autocomplete="current-password"
+                    placeholder="Enter your password"
+                    class="mt-2
+                           block
+                           w-full
+                           border
+                           border-gray-300
+                           rounded-xl
+                           px-4 py-3
+                           outline-none
+                           transition
+                           focus:ring-2
+                           focus:ring-[#218380]
+                           focus:border-[#218380]">
+            </div>
+            <button
+                type="submit"
+                class="w-full
+                       bg-[#218380]
+                       hover:bg-[#176965]
+                       text-white
+                       font-semibold
+                       px-7 py-3
+                       rounded-xl
+                       shadow-md
+                       hover:shadow-lg
+                       transition-all
+                       duration-200
+                       hover:-translate-y-0.5">
+                🔐 Login
+            </button>
+        </form>
+        <div
+            class="text-center
+                   mt-6
+                   text-gray-500">
+            Don't have an account?
+            <a href="/register"
+                class="text-[#218380]
+                       font-semibold
+                       hover:underline">
+                Create Account </a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

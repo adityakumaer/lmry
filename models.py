@@ -99,4 +99,4 @@ def delete_url(short_code, user_id):
                 DELETE FROM urls
                 WHERE short_code = %s
                 AND user_id = %s
-            """, (short_code,))
+            """, (short_code, user_id))
